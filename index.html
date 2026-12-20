@@ -157,7 +157,7 @@
   <nav class="menu" id="menu">
     <button type="button" data-v="basvuru" class="aktif">📝 Bilet Başvurusu</button>
     <button type="button" data-v="sorgu">🔎 Listede miyim?</button>
-    <button type="button" data-v="baskan" class="gizli">👥 Mahalle Listeleri</button>
+    <button type="button" data-v="baskan">👥 Mahalle Listeleri</button>
   </nav>
   <ol class="adimlar">
     <li><b>Bilgilerinizi yazın</b><span>Ad, soyad, TC Kimlik No (veya ülke ve pasaport no) ve telefonunuzu girin, referans olduğunuz mahalle başkanını seçin.</span></li>
@@ -265,7 +265,7 @@
   <section id="v-baskan" class="gizli">
     <div id="girisKutu">
       <h2>Mahalle Listeleri</h2>
-      <p class="aciklama">Mahalle başkanları için. Sadece sizin referans olduğunuz kişileri görürsünüz.</p>
+      <p class="aciklama">Mahalle başkanları için. Ana bilet sitesindeki şifrenizle girin; sadece sizi referans gösterip kağıt bilet listesine kayıt olan kişileri görürsünüz.</p>
       <form id="girisForm" novalidate>
         <label for="girisRef">Başkan / Mahalle</label>
         <select id="girisRef"><option value="">Seçiniz…</option></select>
@@ -283,13 +283,13 @@
       </div>
       <div class="altsekme">
         <button type="button" id="asGuncel" class="aktif">Güncel Liste</button>
-        <button type="button" id="asGecmis">Katılım Geçmişi</button>
+        <button type="button" id="asGecmis" class="gizli">Katılım Geçmişi</button>
       </div>
       <div id="panelHata" class="mesaj"></div>
 
       <div id="pGuncel">
         <div class="ozet" id="guncelOzet"></div>
-        <div class="tablo-kap"><table><thead><tr><th>Sıra</th><th>Ad Soyad</th><th>Uyruk</th><th>TC / Pasaport</th><th>Telefon</th><th>Durum</th><th>Açıklama</th></tr></thead><tbody id="guncelGovde"></tbody></table></div>
+        <div class="tablo-kap"><table><thead><tr><th>Sıra</th><th>Ad Soyad</th><th>Uyruk</th><th>TC / Pasaport</th><th>Telefon</th><th>Bilet</th><th>Not</th></tr></thead><tbody id="guncelGovde"></tbody></table></div>
       </div>
 
       <div id="pGecmis" class="gizli">
@@ -731,7 +731,7 @@
     if (!token) return;
     var g = $('guncelGovde'); g.textContent = ''; bosSatir(g, 7, 'Yükleniyor…');
     sunucu('semtListesi', token).then(function (d) {
-      ozetYaz($('guncelOzet'), [['Toplam', d.ozet.toplam], ['Yüklendi', d.ozet.yuklendi], ['Bekliyor', d.ozet.bekliyor], ['Sorunlu', d.ozet.sorunlu]]);
+      ozetYaz($('guncelOzet'), [['Toplam', d.ozet.toplam], ['Bilet verildi', d.ozet.yuklendi], ['Bekliyor', d.ozet.bekliyor]]);
       g.textContent = '';
       if (!d.satirlar.length) { bosSatir(g, 7, 'Bu maç için sizi referans gösteren kimse yok.'); return; }
       d.satirlar.forEach(function (r) {
